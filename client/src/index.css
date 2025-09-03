@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 204 100% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 240 4.9% 83.9%;
+    
+    /* Sidebar variables */
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 240 4.9% 83.9%;
+  }
+  
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    
+    /* Sidebar variables */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 221.2 83.2% 53.3%;
+  }
+
+  /* Ensure proper text color inheritance */
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Calendar styling */
+.calendar-day {
+  @apply h-10 w-10 flex items-center justify-center rounded-full cursor-default text-sm;
+}
+
+.calendar-day.available {
+  @apply cursor-pointer hover:bg-blue-700 hover:border-blue-500 text-gray-200 dark:text-gray-200;
+}
+
+.light .calendar-day.available {
+  @apply hover:bg-blue-100 hover:border-blue-300 text-gray-800;
+}
+
+.calendar-day.unavailable {
+  @apply text-gray-500;
+}
+
+.calendar-day.selected {
+  @apply bg-blue-600 text-white;
+}
+
+/* Theme transition */
+.theme-transition {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.theme-transition * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Accessibility Settings */
+.reduce-motion * {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+.high-contrast {
+  filter: contrast(1.5);
+}
+
+.high-contrast .text-gray-500 {
+  @apply text-gray-300;
+}
+
+.high-contrast .text-muted-foreground {
+  @apply text-white;
+}
+
+.no-animations * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Font size adjustments */
+html {
+  font-size: 16px; /* Default - will be overridden by JS */
+}
+
+/* Light theme specific overrides */
+.light body {
+  background-color: hsl(210, 40%, 98%);
+  color: hsl(222, 47%, 11%);
+}
+
+.light .bg-gray-900,
+.light .bg-gray-950,
+.light .bg-black {
+  background-color: white;
+}
+
+.light .text-white {
+  color: hsl(222, 47%, 11%);
+}
+
+.light .text-gray-400,
+.light .text-gray-300,
+.light .text-gray-200 {
+  color: hsl(215, 16%, 47%);
+}
+
+.light .border-gray-800,
+.light .border-gray-700 {
+  border-color: hsl(214.3, 31.8%, 91.4%);
+}
+
+.light .bg-gray-800 {
+  background-color: hsl(210, 40%, 96.1%);
+}
+
+.light .bg-blue-900 {
+  background-color: hsl(210, 100%, 97%);
+}
+
+.light .bg-indigo-900 {
+  background-color: hsl(226, 100%, 97%);
+}
+
+/* Fix for dashboard cards in light mode */
+.light .bg-gradient-to-b.from-gray-800.to-gray-900,
+.light .bg-gradient-to-b.from-gray-900.via-gray-900.to-gray-950 {
+  background: white;
+  border-color: hsl(214.3, 31.8%, 91.4%);
+}
+
+/* Fix for sidebar in light mode */
+.light [data-sidebar="sidebar"] {
+  background-color: white;
+  color: hsl(222, 47%, 11%);
+  border-color: hsl(214.3, 31.8%, 91.4%);
+}
+
+.light [data-sidebar="menu-button"] {
+  color: hsl(222, 47%, 11%);
+}
+
+.light [data-sidebar="menu-button"]:hover {
+  background-color: hsl(210, 40%, 96.1%);
+}
+
+.light [data-sidebar="group-label"] {
+  color: hsl(215, 16%, 47%);
+}
+
+/* Fix for tabs in light mode */
+.light [role="tablist"] {
+  background-color: hsl(210, 40%, 96.1%);
+}
+
+.light [role="tab"] {
+  color: hsl(222, 47%, 11%);
+}
+
+.light [role="tab"][data-state="active"] {
+  background-color: white;
+  color: hsl(210, 100%, 50%);
+}
+
+/* Leaflet Map Performance Optimizations */
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-control-zoom a {
+  background: white !important;
+  color: #374151 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 4px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #6b7280 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #111827 !important;
+}
+
+/* Optimize marker rendering */
+.leaflet-marker-icon {
+  transition: transform 0.2s ease;
+}
+
+.leaflet-marker-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Custom vehicle icon optimizations */
+.custom-vehicle-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Reduce map tile loading flicker */
+.leaflet-tile {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Optimize popup animations */
+.leaflet-popup {
+  animation: popupFadeIn 0.2s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
